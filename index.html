@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Sign Up</title>
+</head>
+<body>
+    <div class="container">
+        <div class="form-container sign-up-container">
+            <form id="signUpForm">
+                <h1>Sign Up</h1>
+                <input type="email" id="signUpEmail" placeholder="Email" required />
+                <input type="text" id="signUpUsername" placeholder="Username" required />
+                <input type="password" id="signUpPassword" placeholder="Password" required />
+                <input type="password" id="confirmPassword" placeholder="Confirm Password" required />
+
+                <!-- ✅ Checkbox with unified styling -->
+                <div class="terms-conditions">
+                    <input type="checkbox" id="terms" name="terms" />
+                    <label for="terms">Accept Terms & Conditions</label>
+                </div>
+
+                <button type="submit">Sign Up</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        document.getElementById('signUpForm').addEventListener('submit', function(event) {
+            event.preventDefault();
+            const email = document.getElementById('signUpEmail').value;
+            const username = document.getElementById('signUpUsername').value;
+            const password = document.getElementById('signUpPassword').value;
+
+            // Store user data in local storage
+            localStorage.setItem(username, JSON.stringify({ email, password }));
+            alert('Sign Up Successful!');
+        });
+    </script>
+</body>
+</html>

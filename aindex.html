@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <title>Sign In</title>
+</head>
+<body>
+    <div class="container">
+        <div class="form-container sign-in-container">
+            <form id="login-form">
+                <h1>Sign In</h1>
+                <input type="text" id="login-username" placeholder="Username" required />
+                <input type="password" id="login-password" placeholder="Password" required />
+                <a href="#" style="font-size:0.95rem;">Forgot Password?</a>
+                <div class="remember-me">
+                    <label for="remember" class="tight-label">
+                        <input type="checkbox" id="remember" name="remember" />
+                        <span>Remember Me</span>
+                    </label>
+                </div>
+                <button type="submit">Sign In</button>
+                <div class="form-footer">
+                    Don't have an account? <a href="#" id="show-signup">Sign Up</a>
+                </div>
+                <div id="login-message"></div>
+            </form>
+        </div>
+    </div>
+<script>
+// Login logic using localStorage (shared with signup page)
+document.getElementById('login-form').onsubmit = function(e) {
+    e.preventDefault();
+    const username = document.getElementById('login-username').value.trim();
+    const password = document.getElementById('login-password').value;
+    const msg = document.getElementById('login-message');
+    let users = JSON.parse(localStorage.getItem('users') || '{}');
+    if (!users[username]) {
+        msg.style.color = 'red';
+        msg.textContent = 'Username does not exist.';
+        return;
+    }
+    if (users[username].password !== password) {
+        msg.style.color = 'red';
+        msg.textContent = 'Incorrect password.';
+        return;
+    }
+    msg.style.color = 'green';
+    msg.textContent = 'Login successful!';
+};
+// Optionally, redirect to signup page if needed
+document.getElementById('show-signup').onclick = function(e) {
+    e.preventDefault();
+    window.location.href = 'index.html';
+};
+</script>
+</body>
+</html>
